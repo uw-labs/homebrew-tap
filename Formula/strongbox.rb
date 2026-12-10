@@ -5,57 +5,48 @@
 class Strongbox < Formula
   desc "Encryption for git users"
   homepage "https://github.com/uw-labs/strongbox"
-  version "2.2.0-RC1"
+  version "2.2.0"
   license "LGPL-3.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/uw-labs/strongbox/releases/download/v2.2.0-RC1/strongbox_2.2.0-RC1_darwin_amd64"
-      sha256 "5a4aa81ff6c4aaa857588a2edf37471f3666c502d27ce78f8590f7a59b7d5885"
+      url "https://github.com/uw-labs/strongbox/releases/download/v2.2.0/strongbox_2.2.0_darwin_amd64"
+      sha256 "c9def3e56cb0d96e3bfa94e5f548ce76ce1ce42ee01c3707c0616e78d6b05504"
 
-      def install
-        bin.install "strongbox_2.2.0-RC1_darwin_amd64" => "strongbox"
+      define_method(:install) do
+        bin.install "strongbox_2.2.0_darwin_amd64" => "strongbox"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/uw-labs/strongbox/releases/download/v2.2.0-RC1/strongbox_2.2.0-RC1_darwin_arm64"
-      sha256 "4a18fc57d85ad93d7426056ad9ba57e17e177bfffd2a632998abe7a13e530824"
+      url "https://github.com/uw-labs/strongbox/releases/download/v2.2.0/strongbox_2.2.0_darwin_arm64"
+      sha256 "b6e11e8563ff9d694c7db13fa2262b997d6e04177eac0cab5415c6f6db9e0347"
 
-      def install
-        bin.install "strongbox_2.2.0-RC1_darwin_arm64" => "strongbox"
+      define_method(:install) do
+        bin.install "strongbox_2.2.0_darwin_arm64" => "strongbox"
       end
     end
   end
 
   on_linux do
-    if Hardware::CPU.intel?
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/uw-labs/strongbox/releases/download/v2.2.0-RC1/strongbox_2.2.0-RC1_linux_amd64"
-        sha256 "1a734a9cc565e6f3ef0fd68332be78773237689fe5524afec88cb560a0dc3e43"
-
-        def install
-          bin.install "strongbox_2.2.0-RC1_linux_amd64" => "strongbox"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/uw-labs/strongbox/releases/download/v2.2.0/strongbox_2.2.0_linux_amd64"
+      sha256 "8608d3dc3318311244a87b8ee774114a31cfb9a80745d06f7163006e2c62641e"
+      define_method(:install) do
+        bin.install "strongbox_2.2.0_linux_amd64" => "strongbox"
       end
     end
-    if Hardware::CPU.arm?
-      if !Hardware::CPU.is_64_bit?
-        url "https://github.com/uw-labs/strongbox/releases/download/v2.2.0-RC1/strongbox_2.2.0-RC1_linux_armv6"
-        sha256 "b46fd32fdffea5d489fb0a0281cd0c236619f2c4324fe0f2b53fb1129ff8eaff"
-
-        def install
-          bin.install "strongbox_2.2.0-RC1_linux_armv6" => "strongbox"
-        end
+    if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
+      url "https://github.com/uw-labs/strongbox/releases/download/v2.2.0/strongbox_2.2.0_linux_armv6"
+      sha256 "52b389b34145ac9d512476e1d3e8a349f9afc9a0f397331135f4228b4ade7dd6"
+      define_method(:install) do
+        bin.install "strongbox_2.2.0_linux_armv6" => "strongbox"
       end
     end
-    if Hardware::CPU.arm?
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/uw-labs/strongbox/releases/download/v2.2.0-RC1/strongbox_2.2.0-RC1_linux_arm64"
-        sha256 "fa016be1ad8e363cc23ff4485c4824ebb12f12015bc4b53310f0c8731424f960"
-
-        def install
-          bin.install "strongbox_2.2.0-RC1_linux_arm64" => "strongbox"
-        end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/uw-labs/strongbox/releases/download/v2.2.0/strongbox_2.2.0_linux_arm64"
+      sha256 "31d1f1bf955d5ec0cc4ab7bc7d70fe9f0d4ce734982706ff1469316193c7f86c"
+      define_method(:install) do
+        bin.install "strongbox_2.2.0_linux_arm64" => "strongbox"
       end
     end
   end
